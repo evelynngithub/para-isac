@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Isac ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(180deg, #ff9acb, #ffcce0);
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        color: #fff;
+    }
+
+    button {
+        margin: 10px;
+        padding: 12px 24px;
+        font-size: 18px;
+        border: none;
+        border-radius: 20px;
+        background: #ff4d88;
+        color: white;
+        cursor: pointer;
+    }
+
+    #inicio, #conteudo {
+        position: absolute;
+        width: 100%;
+        top: 40%;
+        transform: translateY(-50%);
+    }
+
+    #conteudo {
+        display: none;
+    }
+
+    #texto {
+        margin-top: 30px;
+        font-size: 22px;
+        padding: 0 20px;
+        animation: aparecer 0.6s ease;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .float {
+        position: absolute;
+        animation: subir 3s linear forwards;
+        opacity: 0.9;
+        pointer-events: none;
+    }
+
+    @keyframes subir {
+        from {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-300px);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- TELA INICIAL -->
+<div id="inicio">
+    <h2>Clique para começar, Isac ❤️</h2>
+    <button onclick="comecar()">Começar</button>
+</div>
+
+<!-- CONTEÚDO -->
+<div id="conteudo">
+    <h2>💖 Para Isac 💖</h2>
+
+    <button onclick="clicar()">Próxima frase</button>
+    <button onclick="reiniciar()">Voltar do início</button>
+
+    <div id="texto"></div>
+</div>
+
+<script>
+const frases = [
+    "Se eu pudesse voltar no tempo",
+    "voltaria para o momento em que eu te dei o primeiro fora",
+    "viveria aqueles dias todos de novo",
+    "você é a minha maior certeza Isac",
+    "eu te amo",
+    "feliz 5 meses juntooooos ❤️",
+    "Obrigada por ser meu amor, meu porto seguro e minha melhor escolha todos os dias. Que venham muitos meses, anos e uma vida inteira ao seu lado. Eu te amo infinitamente, Isac ❤️"
+];
+
+let indice = 0;
+let coracoesAtivos = false;
+
+function comecar() {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("conteudo").style.display = "block";
+    iniciarCoracoes();
+}
+
+function clicar() {
+    if (indice < frases.length) {
+        document.getElementById("texto").innerText = frases[indice];
+        indice++;
+        criarEstrelas();
+    } else {
+        document.getElementById("texto").innerText = "💖 Fim… mas o nosso amor continua 💖";
+    }
+}
+
+function reiniciar() {
+    indice = 0;
+    document.getElementById("texto").innerText = "";
+    document.getElementById("conteudo").style.display = "none";
+    document.getElementById("inicio").style.display = "block";
+}
+
+function iniciarCoracoes() {
+    if (coracoesAtivos) return;
+    coracoesAtivos = true;
+
+    setInterval(() => {
+        const coracao = document.createElement("div");
+        coracao.className = "float";
+        coracao.innerText = "❤️";
+        coracao.style.left = Math.random() * window.innerWidth + "px";
+        coracao.style.bottom = "0px";
+        coracao.style.fontSize = (18 + Math.random() * 24) + "px";
+        document.body.appendChild(coracao);
+
+        setTimeout(() => coracao.remove(), 3000);
+    }, 600);
+}
+
+function criarEstrelas() {
+    for (let i = 0; i < 6; i++) {
+        const estrela = document.createElement("div");
+        estrela.className = "float";
+        estrela.innerText = "⭐";
+        estrela.style.left = Math.random() * window.innerWidth + "px";
+        estrela.style.bottom = "0px";
+        estrela.style.fontSize = (16 + Math.random() * 20) + "px";
+        document.body.appendChild(estrela);
+
+        setTimeout(() => estrela.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
